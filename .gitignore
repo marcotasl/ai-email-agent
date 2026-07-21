@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+*.env
+.env
+.codex/
+.zed/
+.local-state/
+auth.json
+mail-password
+command-secret
+*.secret
+processed-ids
+agent.log
+*.lock
+codex-thread-id
+codex-last-error.log
+triage.out

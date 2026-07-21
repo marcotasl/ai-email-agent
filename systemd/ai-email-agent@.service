@@ -1,0 +1,29 @@
+[Unit]
+Description=AI email agent instance %i
+After=network-online.target
+Wants=network-online.target
+ConditionPathExists=%h/.config/ai-email-agent/%i.env
+StartLimitIntervalSec=600
+StartLimitBurst=5
+
+[Service]
+Type=simple
+EnvironmentFile=%h/.config/ai-email-agent/%i.env
+Environment=BRIDGE_INSTANCE=%i
+Environment=PYTHONUNBUFFERED=1
+Environment=PATH=/usr/local/bin:/usr/bin:/bin
+ExecStartPre=/usr/bin/python3 %h/.local/share/ai-email-agent/mail_api.py check
+ExecStartPre=/usr/bin/env bash %h/.local/share/ai-email-agent/handlers/codex.sh --check
+ExecStart=/usr/bin/env bash %h/.local/share/ai-email-agent/agent_loop.sh
+Restart=always
+RestartSec=15
+TimeoutStopSec=45
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+RestrictSUIDSGID=true
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=default.target
