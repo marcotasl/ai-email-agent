@@ -5,6 +5,13 @@ uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+
+- Expanded the public README with architecture, onboarding, configuration,
+  retry semantics, operational commands, and explicit execution boundaries.
+- Clarified how multipart attachments and non-multipart text payloads are
+  handled.
+
 ## [0.1.0] - 2026-07-22
 
 ### Added

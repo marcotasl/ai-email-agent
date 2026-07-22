@@ -66,7 +66,10 @@ These controls are not a container or a separate security principal:
   by the service user.
 - The service rejects messages without a valid `Message-ID`, caps input and
   reply sizes, and fails closed when trust checks cannot be evaluated.
-- Attachments are ignored. HTML is used only when no plain-text body exists.
+- For multipart mail, parts marked as attachments or carrying a filename are
+  ignored. A non-multipart text payload is treated as the body regardless of
+  content disposition, so do not send files to the agent. HTML is used only
+  when no plain-text body exists.
 - Message bodies are passed through memory and standard input rather than the
   process argument list. Codex JSONL events use a private temporary directory.
   The persistent log records status and UIDs, not subjects or bodies. A bounded
