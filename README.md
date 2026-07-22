@@ -1,5 +1,8 @@
 # AI Email Agent
 
+[![CI](https://github.com/marcotasl/ai-email-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/marcotasl/ai-email-agent/actions/workflows/ci.yml)
+[![GitHub release](https://img.shields.io/github/v/release/marcotasl/ai-email-agent)](https://github.com/marcotasl/ai-email-agent/releases)
+
 A security-conscious, Codex-first reference implementation for receiving a
 task by email, running it in one Git workspace, and replying in the same
 thread.
@@ -31,6 +34,10 @@ shell code.
 This edition includes one provider handler, Codex CLI. The transport and loop
 are provider-oriented so additional handlers can be added without moving mail
 authentication or delivery into the model.
+
+The project is an early-stage reference implementation seeking deployment
+feedback and contributors. See the [roadmap](ROADMAP.md) before proposing a
+new capability.
 
 ## Defense in depth
 
@@ -121,6 +128,8 @@ for installation and current command behavior.
 | `handlers/codex.sh` | Safe Codex invocation and shell-owned send/dedupe |
 | `config/codex.env.example` | Placeholder-only systemd environment template |
 | `systemd/ai-email-agent@.service` | User-service template for isolated instances |
+| `docs/ARCHITECTURE.md` | Processing sequence and explicit trust boundaries |
+| `scripts/check.sh` | Complete offline verification used locally and in CI |
 | `tests/` | Offline tests; no live mail or model calls |
 
 ## Getting started
@@ -138,15 +147,15 @@ never written to the agent log.
 ## Local verification
 
 ```bash
-python3 -m py_compile mail_api.py
-python3 -m unittest discover -s tests -v
-bash -n agent_loop.sh triage.sh handlers/codex.sh
-systemd-analyze verify systemd/ai-email-agent@.service
+./scripts/check.sh
 ```
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md) before proposing changes. Maintainers
-should complete [PUBLICATION_CHECKLIST.md](PUBLICATION_CHECKLIST.md) before the
-first public push.
+preparing a clean-room public fork should complete
+[PUBLICATION_CHECKLIST.md](PUBLICATION_CHECKLIST.md) before publishing it.
+
+Project history is recorded in [CHANGELOG.md](CHANGELOG.md). Focused feature
+requests and safe bug reports are welcome through the repository's issue forms.
 
 ## License
 
