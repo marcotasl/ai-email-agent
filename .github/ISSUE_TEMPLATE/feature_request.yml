@@ -1,0 +1,40 @@
+name: Feature request
+description: Propose a focused improvement to the public reference implementation.
+title: "[Feature]: "
+labels:
+  - enhancement
+  - needs-triage
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What maintainer workflow or security limitation should this solve?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+      description: Describe the smallest useful change and its expected behavior.
+    validations:
+      required: true
+
+  - type: textarea
+    id: security
+    attributes:
+      label: Security impact
+      description: Explain changes to trust boundaries, credentials, model permissions, network access, or failure behavior.
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: constraints
+    attributes:
+      label: Project constraints
+      options:
+        - label: The proposal keeps authentication, SMTP delivery, and dedupe outside the model.
+          required: true
+        - label: The proposal does not require publishing real operational data.
+          required: true

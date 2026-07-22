@@ -120,10 +120,7 @@ trustworthy receiving path.
 ## 6. Run offline checks
 
 ```bash
-python3 -m py_compile mail_api.py
-python3 -m unittest discover -s tests -v
-bash -n agent_loop.sh triage.sh handlers/codex.sh
-systemd-analyze verify systemd/ai-email-agent@.service
+./scripts/check.sh
 
 git -C /absolute/path/to/your/workspace rev-parse --is-inside-work-tree
 test -d /absolute/path/to/your/workspace/.git

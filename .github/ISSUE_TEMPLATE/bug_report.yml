@@ -1,0 +1,62 @@
+name: Bug report
+description: Report a reproducible problem without including private mail or credentials.
+title: "[Bug]: "
+labels:
+  - bug
+  - needs-triage
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve AI Email Agent. For a vulnerability, use the private security reporting link instead of this form.
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: What happened, and what did you expect instead?
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction
+      description: Provide the smallest safe sequence that reproduces the issue.
+      placeholder: Use example.com addresses and redact tokens, headers, paths, and message content.
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Release, commit SHA, and Codex CLI version.
+      placeholder: v0.1.0; codex-cli 0.x.y
+    validations:
+      required: true
+
+  - type: input
+    id: platform
+    attributes:
+      label: Platform
+      description: Linux distribution and version.
+    validations:
+      required: true
+
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Redacted diagnostics
+      description: Include only the minimum relevant output after removing sensitive data.
+      render: text
+
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy confirmation
+      options:
+        - label: I removed real email addresses, domains, message bodies, credentials, tokens, raw headers, and private paths.
+          required: true
+        - label: This report is not a security vulnerability.
+          required: true

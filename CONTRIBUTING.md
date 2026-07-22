@@ -21,9 +21,14 @@ is licensed under the repository's MIT License.
 
 ## Checks
 
-Run all commands from [SETUP.md](SETUP.md). Security-sensitive changes should
-also include regression tests that demonstrate both the accepted case and the
-rejected case.
+Run the same offline verification as CI:
+
+```bash
+./scripts/check.sh
+```
+
+Security-sensitive changes should also include regression tests that
+demonstrate both the accepted case and the rejected case.
 
 Before publishing a branch, scan the complete new history with a secret
 scanner and manually search for real identities, private paths, and non-example
